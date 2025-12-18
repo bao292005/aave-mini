@@ -154,45 +154,45 @@ export default function SavingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Savings (ETH)</h1>
+      <h1 className="text-2xl font-semibold text-white">Savings (ETH)</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Left: Deposit module wired to SimpleSaving */}
-        <Card className="bg-white border-gray-200 text-black lg:col-span-2">
+        <Card className="bg-[#111925] border-[#1b2330] text-white lg:col-span-2">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-sm text-gray-700">Deposit ETH and earn {pct(savings.apy)} APY</div>
+            <div className="text-sm text-gray-300">Deposit ETH and earn {pct(savings.apy)} APY</div>
             <button
-              className="rounded-lg bg-gray-900 text-white px-3 py-1.5 text-sm hover:bg-black"
+              className="rounded-lg bg-[#1b2330] text-gray-100 px-3 py-1.5 text-sm hover:bg-[#263244]"
               onClick={() => (window as any).toast?.("Get ETH (testnet faucet)")}
             >
               Get ETH
             </button>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
+          <div className="rounded-xl border border-[#1b2330] bg-[#111925] p-4">
             <div className="flex items-center justify-between mb-3">
-              <div className="text-xs text-gray-600">Current APY</div>
-              <div className="flex items-center gap-1 text-sm font-medium text-gray-900">
+              <div className="text-xs text-gray-400">Current APY</div>
+              <div className="flex items-center gap-1 text-sm font-medium text-gray-100">
                 {pct(savings.apy)}
                 <span className="text-gray-400" aria-hidden>ⓘ</span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-6">
+            <div className="rounded-xl border border-[#1b2330] bg-[#0b0f14] p-6">
               <div className="text-xs text-gray-500">Your savings (ETH)</div>
               <div className="mt-2 flex items-end gap-3">
-                <div className="text-3xl font-semibold text-gray-900">{displayBalance}</div>
-                <div className="text-sm text-gray-500">ETH</div>
+                <div className="text-2xl md:text-3xl font-semibold text-white">{displayBalance}</div>
+                <div className="text-sm text-gray-400">ETH</div>
               </div>
 
               <div className="mt-4 flex items-center gap-2">
                 <input
                   type="text"
-                  className="border p-2 rounded w-32 text-center"
+                  className="bg-[#0b0f14] border border-[#1b2330] text-white p-2 rounded w-32 text-center"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                 />
-                <span className="text-sm text-gray-600">ETH</span>
+                <span className="text-sm text-gray-400">ETH</span>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2">
@@ -213,7 +213,7 @@ export default function SavingsPage() {
               </div>
               <button
                 onClick={async () => { try { await refetch(); } catch {} await fetchBalanceDirect(); }}
-                className="mt-3 rounded-xl bg-blue-600 text-white px-3 py-1 text-sm"
+                className="mt-3 rounded-xl bg-[#1b2330] hover:bg-[#263244] text-gray-100 px-3 py-1.5 text-sm"
               >
                 Refresh
               </button>
@@ -222,11 +222,11 @@ export default function SavingsPage() {
         </Card>
 
         {/* Right: Your Info */}
-        <Card className="bg-white border-gray-200 text-black">
-          <h3 className="text-base font-semibold text-gray-900 mb-3">Your Info</h3>
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
-            <div className="text-sm text-gray-600">Connected wallet</div>
-            <div className="mt-1 text-gray-900 font-medium">{isConnected ? address : "Not connected"}</div>
+        <Card className="bg-[#111925] border-[#1b2330] text-white">
+          <h3 className="text-base font-semibold text-white mb-3">Your Info</h3>
+          <div className="rounded-xl border border-[#1b2330] bg-[#0b0f14] p-4">
+            <div className="text-sm text-gray-400">Connected wallet</div>
+            <div className="mt-1 text-gray-100 font-medium break-all md:truncate">{isConnected ? address : "Not connected"}</div>
           </div>
         </Card>
       </div>
